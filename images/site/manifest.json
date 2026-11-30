@@ -712,5 +712,83 @@
         "sha256": "09555201b2ce80d215ba52cb94e939a767221c61ed5acffa25c6c42d81e3c71b"
       }
     ]
+  },
+  "antara-live-band": {
+    "source": "images/events/antara-live-band.jpg",
+    "aspect": null,
+    "files": [
+      {
+        "path": "images/site/antara-live-band-480.avif",
+        "format": "avif",
+        "width": 480,
+        "height": 600,
+        "bytes": 18534,
+        "sha256": "48060ab5764ca3572d15f8fca9f59a61ec424577be9c92fff5c2f2c92164e3d5"
+      },
+      {
+        "path": "images/site/antara-live-band-480.webp",
+        "format": "webp",
+        "width": 480,
+        "height": 600,
+        "bytes": 24580,
+        "sha256": "363f6986257ac6bbcdab80f1b8926e21ccbcf5d94837efaf6f0852102829da2c"
+      },
+      {
+        "path": "images/site/antara-live-band-480.jpg",
+        "format": "jpg",
+        "width": 480,
+        "height": 600,
+        "bytes": 40067,
+        "sha256": "b3a388a1be12b750728dfa96e331994816364eb6979584a159ad67ca5c84f80d"
+      },
+      {
+        "path": "images/site/antara-live-band-960.avif",
+        "format": "avif",
+        "width": 960,
+        "height": 1200,
+        "bytes": 51730,
+        "sha256": "b925a2f19bc28d7ee514b016469703bfec55e0f46482d404cb1a35774aa9a145"
+      },
+      {
+        "path": "images/site/antara-live-band-960.webp",
+        "format": "webp",
+        "width": 960,
+        "height": 1200,
+        "bytes": 65436,
+        "sha256": "8454d45a2882a8c434e8b72fd81db391f32adedb780466fbe4f0a0f466c80991"
+      },
+      {
+        "path": "images/site/antara-live-band-960.jpg",
+        "format": "jpg",
+        "width": 960,
+        "height": 1200,
+        "bytes": 124971,
+        "sha256": "0ae3e389e8c18a86af4ed4a6ee2ddf21ea5eb3c54f7e93169e51c36bf9cbb0db"
+      },
+      {
+        "path": "images/site/antara-live-band-1320.avif",
+        "format": "avif",
+        "width": 1320,
+        "height": 1650,
+        "bytes": 89687,
+        "sha256": "9b26ecf37843fbe2b87e809f8951115a5df008bf8efcaf2620152bdba00d714b"
+      },
+      {
+        "path": "images/site/antara-live-band-1320.webp",
+        "format": "webp",
+        "width": 1320,
+        "height": 1650,
+        "bytes": 108560,
+        "sha256": "a31e74abfc6f2f40c21cc007f61c95ed2eeea6c6ec0a9ec71bdc41bfec9e3c0f"
+      },
+      {
+        "path": "images/site/antara-live-band-1320.jpg",
+        "format": "jpg",
+        "width": 1320,
+        "height": 1650,
+        "bytes": 214764,
+        "sha256": "b519fdae04cb90348ddec641992de8c6259d67ebdd5ef5fedff72dade96bbd77"
+      }
+    ]
   }
 }

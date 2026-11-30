@@ -33,6 +33,8 @@ JOBS = [
     ("lamp-lit", "tools/blender/out/lamp-lit.png", None, 0.5, ("avif", "webp", "jpg")),
     # SHEMA's own event poster (from the committee's TryBooking listing), shown uncropped
     ("event-jingle-mingle-2026", "images/events/jingle-mingle-2026-poster.jpg", None, 0.5, ("avif", "webp", "jpg")),
+    # Antara Live promotional photo from antaralive.au (see media-credits.html#antara-live-band)
+    ("antara-live-band", "images/events/antara-live-band.jpg", None, 0.5, ("avif", "webp", "jpg")),
 ]
 INK_900 = (42, 29, 20)
 COMMITTEE_WIDTHS = (240, 480)  # displayed at max 220 CSS px

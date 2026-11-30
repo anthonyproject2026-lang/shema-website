@@ -267,6 +267,11 @@ main:focus { outline: none; }
 .event-highlight-label { color: var(--gold-200); font-size: var(--fs-kicker); font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
 .event-highlight-name { margin-top: 4px; color: var(--cream-100); font-family: var(--ff-display); font-size: 1.625rem; line-height: 1.15; font-weight: 700; }
 .event-highlight-text { margin-top: 6px; color: var(--cream-100); font-size: 1rem; }
+.event-highlight--photo { display: grid; grid-template-columns: 200px 1fr; gap: var(--s2); align-items: center; }
+.event-highlight-media img { display: block; width: 100%; height: auto; border-radius: 8px; }
+.event-highlight-credit { margin-top: 10px; font-size: var(--fs-credit); }
+.event-highlight-credit a { color: var(--gold-200); }
+@media (max-width: 700px) { .event-highlight--photo { grid-template-columns: 1fr; } }
 @media (max-width: 700px) {
   .upcoming-card { grid-template-columns: 1fr; }
   .upcoming-media .event-media img { aspect-ratio: 16 / 9; }
