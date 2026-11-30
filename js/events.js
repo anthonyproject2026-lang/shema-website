@@ -281,6 +281,13 @@
       el('p', { class: 'event-when' }, [el('time', { datetime: ev.start, text: formatWhen(ev) })])
     ];
     if (ev.venue) lines.push(el('p', { class: 'event-venue', text: locationText(ev.venue) }));
+    if (ev.highlight) {
+      lines.push(el('div', { class: 'event-highlight' }, [
+        el('p', { class: 'event-highlight-label', text: ev.highlight.label }),
+        el('p', { class: 'event-highlight-name', text: ev.highlight.name }),
+        el('p', { class: 'event-highlight-text', text: ev.highlight.text })
+      ]));
+    }
     lines.push(el('p', { class: 'event-desc', text: ev.description }));
     var actions = el('div', { class: 'event-actions' });
     if (!status) {
