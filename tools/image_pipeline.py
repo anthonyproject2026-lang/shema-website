@@ -5,10 +5,11 @@ Resizes real repo photos to 480 / 960 / 1600 px (never upscaling), exports AVIF 
 images/site/manifest.json with the exact width/height of every file so the HTML
 can carry width/height attributes (no layout shift).
 
-Usage (repo root):  python tools/image_pipeline.py
+Usage (repo root):  python tools/image_pipeline.py [name ...]   (names limit the run; the rest of the manifest is kept)
 """
 import hashlib
 import json
+import sys
 from pathlib import Path
 
 from PIL import Image, ImageOps
@@ -30,6 +31,8 @@ JOBS = [
     ("kerala-intro-poster", "images/0601-cover.jpg", 16 / 9, 0.5, ("avif", "webp", "jpg")),
     # Blender render (tools/blender/build_lamp.py), flattened onto ink-900
     ("lamp-lit", "tools/blender/out/lamp-lit.png", None, 0.5, ("avif", "webp", "jpg")),
+    # SHEMA's own event poster (from the committee's TryBooking listing), shown uncropped
+    ("event-jingle-mingle-2026", "images/events/jingle-mingle-2026-poster.jpg", None, 0.5, ("avif", "webp", "jpg")),
 ]
 INK_900 = (42, 29, 20)
 COMMITTEE_WIDTHS = (240, 480)  # displayed at max 220 CSS px
@@ -70,8 +73,14 @@ def save(img, path, fmt):
 
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
-    manifest = {}
+    only = set(sys.argv[1:])
+    unknown = only - {job[0] for job in JOBS}
+    assert not unknown, f"unknown image name(s): {sorted(unknown)}"
+    manifest_path = OUT / "manifest.json"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8")) if only and manifest_path.exists() else {}
     for name, src, aspect, focus, fmts in JOBS:
+        if only and name not in only:
+            continue
         with Image.open(ROOT / src) as raw:
             base = crop_to(clean(raw), aspect, focus)
         widths = COMMITTEE_WIDTHS if name.startswith("committee-") else WIDTHS
