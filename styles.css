@@ -262,6 +262,11 @@ main:focus { outline: none; }
 .date-badge-month { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; }
 .event-chips { display: flex; gap: var(--s1); flex-wrap: wrap; }
 .event-venue { color: var(--ink-600); font-size: 1rem; }
+/* featured act / guest on an upcoming event */
+.event-highlight { padding: var(--s2); background: var(--green-900); border-left: 6px solid var(--gold-500); border-radius: 10px; }
+.event-highlight-label { color: var(--gold-200); font-size: var(--fs-kicker); font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+.event-highlight-name { margin-top: 4px; color: var(--cream-100); font-family: var(--ff-display); font-size: 1.625rem; line-height: 1.15; font-weight: 700; }
+.event-highlight-text { margin-top: 6px; color: var(--cream-100); font-size: 1rem; }
 @media (max-width: 700px) {
   .upcoming-card { grid-template-columns: 1fr; }
   .upcoming-media .event-media img { aspect-ratio: 16 / 9; }

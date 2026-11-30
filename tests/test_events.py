@@ -64,6 +64,9 @@ class EventsTests(unittest.TestCase):
                     self.assertTrue(ev["end"], ev["id"])
             for link in ev["links"]:
                 self.assertTrue(link["url"].startswith("https://"))
+            if ev.get("highlight"):
+                for key in ("label", "name", "text"):
+                    self.assertTrue(ev["highlight"][key].strip(), (ev["id"], key))
 
     def test_fixture_upcoming_order_and_display(self):
         out = run_node(FIXTURE, "2027-01-15T12:00:00+11:00",
