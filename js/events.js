@@ -212,6 +212,7 @@
     var picture = el('picture', { class: 'event-media' });
     if (ev.image) {
       var base = ev.image.src;
+      if (ev.image.fit === 'contain') picture.classList.add('event-media--poster');
       picture.appendChild(el('source', { type: 'image/avif', srcset: base + '-480.avif 480w, ' + base + '-960.avif 960w', sizes: sizes }));
       picture.appendChild(el('img', {
         src: base + '-960.webp', srcset: base + '-480.webp 480w, ' + base + '-960.webp 960w', sizes: sizes,
@@ -296,6 +297,7 @@
     });
     lines.push(actions);
     var media = tilePicture(ev, '(max-width: 700px) 100vw, 440px');
+    if (ev.image && ev.image.fit === 'contain') media.querySelector('img').style.aspectRatio = ev.image.width + ' / ' + ev.image.height;
     var badgeEl = el('div', { class: 'date-badge', 'aria-hidden': 'true' }, [
       el('span', { class: 'date-badge-day', text: badge.day }), el('span', { class: 'date-badge-month', text: badge.month })
     ]);

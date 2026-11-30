@@ -634,5 +634,83 @@
         "sha256": "f013850a91a5edbeae954e0e2b01668f782a801778a75b939d12e379dac9d177"
       }
     ]
+  },
+  "event-jingle-mingle-2026": {
+    "source": "images/events/jingle-mingle-2026-poster.jpg",
+    "aspect": null,
+    "files": [
+      {
+        "path": "images/site/event-jingle-mingle-2026-480.avif",
+        "format": "avif",
+        "width": 480,
+        "height": 672,
+        "bytes": 26197,
+        "sha256": "786e4d9b0ca919001ff0d9f19180d06b71511a5f946c44851ac1b56017362111"
+      },
+      {
+        "path": "images/site/event-jingle-mingle-2026-480.webp",
+        "format": "webp",
+        "width": 480,
+        "height": 672,
+        "bytes": 40726,
+        "sha256": "0a3c79011041181ba0fb0a3939ca137ec066eb2684b6a3f9501dd50d7f2a968f"
+      },
+      {
+        "path": "images/site/event-jingle-mingle-2026-480.jpg",
+        "format": "jpg",
+        "width": 480,
+        "height": 672,
+        "bytes": 56947,
+        "sha256": "61d754519ddaa045204ed0d4d75142d370bfd49a503f98eb366bdc7fd5bfbd77"
+      },
+      {
+        "path": "images/site/event-jingle-mingle-2026-960.avif",
+        "format": "avif",
+        "width": 960,
+        "height": 1344,
+        "bytes": 61473,
+        "sha256": "98c795c6ff09c8fff11ac2d8deaae551c0f4be6a43f75a6bddc2a3a1339ad4f4"
+      },
+      {
+        "path": "images/site/event-jingle-mingle-2026-960.webp",
+        "format": "webp",
+        "width": 960,
+        "height": 1344,
+        "bytes": 99350,
+        "sha256": "572cc4a695660269010ca18ad146b2fab8a8f435a0b4a01bf0bec1534582efc5"
+      },
+      {
+        "path": "images/site/event-jingle-mingle-2026-960.jpg",
+        "format": "jpg",
+        "width": 960,
+        "height": 1344,
+        "bytes": 156972,
+        "sha256": "8cf5250a575ab90c64e78e5009860eeb7c85a4cfbb5276274d67094a6871fc30"
+      },
+      {
+        "path": "images/site/event-jingle-mingle-2026-1600.avif",
+        "format": "avif",
+        "width": 1600,
+        "height": 2239,
+        "bytes": 118674,
+        "sha256": "c292645941a637019012d31549b784807b98a07f5d46503338ec30d40f405407"
+      },
+      {
+        "path": "images/site/event-jingle-mingle-2026-1600.webp",
+        "format": "webp",
+        "width": 1600,
+        "height": 2239,
+        "bytes": 185714,
+        "sha256": "e2fbe991ff3180d0c38113f79d36541c484c5ab1c3ac38b0f1b6cd4cc1094266"
+      },
+      {
+        "path": "images/site/event-jingle-mingle-2026-1600.jpg",
+        "format": "jpg",
+        "width": 1600,
+        "height": 2239,
+        "bytes": 323465,
+        "sha256": "09555201b2ce80d215ba52cb94e939a767221c61ed5acffa25c6c42d81e3c71b"
+      }
+    ]
   }
 }
