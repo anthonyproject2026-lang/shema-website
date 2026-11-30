@@ -1,8 +1,40 @@
 {
   "version": 1,
   "timezone": "Australia/Melbourne",
-  "updated": "2026-11-26",
+  "updated": "2026-11-30",
   "events": [
+    {
+      "id": "jingle-and-mingle-2026",
+      "title": "Jingle & Mingle with ANTARA LIVE: SHEMA AGM, Christmas & New Year Celebrations 2026",
+      "category": "live",
+      "status": "upcoming",
+      "datePrecision": "datetime",
+      "start": "2026-12-12T17:00:00+11:00",
+      "end": "2026-12-12T22:30:00+11:00",
+      "allDay": false,
+      "timezone": "Australia/Melbourne",
+      "venue": {
+        "name": "The McIntosh Centre",
+        "address": "Thompson Street",
+        "suburb": "Shepparton",
+        "state": "VIC",
+        "postcode": "3630"
+      },
+      "description": "SHEMA's 2026 Annual General Meeting and Christmas & New Year celebration: performances by our own community members, followed by a live musical night with the ANTARA LIVE band. Tickets are required for everyone attending and include a meal. Paid SHEMA 2026 members can book at the discounted member price. Online bookings close 9:00 pm, Thursday 10 December.",
+      "image": null,
+      "links": [
+        {
+          "label": "Book tickets on TryBooking",
+          "url": "https://www.trybooking.com/au/event/1680409",
+          "kind": "tickets"
+        },
+        {
+          "label": "See the Instagram post",
+          "url": "https://www.instagram.com/p/Dfq4lw4RUU0/",
+          "kind": "details"
+        }
+      ]
+    },
     {
       "id": "voice-of-vineeth-sreenivasan-live-2026",
       "title": "Voice of Vineeth Sreenivasan Live",
