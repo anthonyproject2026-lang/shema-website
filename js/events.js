@@ -282,10 +282,28 @@
     ];
     if (ev.venue) lines.push(el('p', { class: 'event-venue', text: locationText(ev.venue) }));
     if (ev.highlight) {
-      lines.push(el('div', { class: 'event-highlight' }, [
-        el('p', { class: 'event-highlight-label', text: ev.highlight.label }),
-        el('p', { class: 'event-highlight-name', text: ev.highlight.name }),
-        el('p', { class: 'event-highlight-text', text: ev.highlight.text })
+      var hi = ev.highlight.image;
+      var hiPicture = null;
+      if (hi) {
+        var hiSizes = '(max-width: 700px) 100vw, 200px';
+        hiPicture = el('picture', { class: 'event-highlight-media' }, [
+          el('source', { type: 'image/avif', srcset: hi.src + '-480.avif 480w, ' + hi.src + '-960.avif 960w', sizes: hiSizes }),
+          el('img', {
+            src: hi.src + '-480.webp', srcset: hi.src + '-480.webp 480w, ' + hi.src + '-960.webp 960w', sizes: hiSizes,
+            width: String(hi.width), height: String(hi.height), alt: hi.alt, loading: 'lazy', decoding: 'async'
+          })
+        ]);
+      }
+      lines.push(el('div', { class: 'event-highlight' + (hi ? ' event-highlight--photo' : '') }, [
+        hiPicture,
+        el('div', { class: 'event-highlight-body' }, [
+          el('p', { class: 'event-highlight-label', text: ev.highlight.label }),
+          el('p', { class: 'event-highlight-name', text: ev.highlight.name }),
+          el('p', { class: 'event-highlight-text', text: ev.highlight.text }),
+          hi && hi.credit ? el('p', { class: 'event-highlight-credit' }, [
+            el('a', { href: hi.creditUrl, text: hi.credit })
+          ]) : null
+        ])
       ]));
     }
     lines.push(el('p', { class: 'event-desc', text: ev.description }));
