@@ -308,6 +308,9 @@
     }
     lines.push(el('p', { class: 'event-desc', text: ev.description }));
     var actions = el('div', { class: 'event-actions' });
+    (ev.links || []).forEach(function (l) {
+      if (l.kind === 'tickets') actions.appendChild(linkButton(l, ev.title, 'btn--green btn--primary-action'));
+    });
     if (!status) {
       var ics = el('button', { type: 'button', class: 'btn btn--sm btn--outline', text: 'Add to calendar', 'aria-label': 'Add to calendar: ' + ev.title + ' (.ics file)' });
       ics.addEventListener('click', function () { downloadIcs(ev); });
@@ -318,7 +321,7 @@
       }));
     }
     (ev.links || []).forEach(function (l) {
-      if (l.kind === 'tickets' || l.kind === 'details') actions.appendChild(linkButton(l, ev.title, 'btn--green'));
+      if (l.kind === 'details') actions.appendChild(linkButton(l, ev.title, 'btn--outline'));
     });
     lines.push(actions);
     var media = tilePicture(ev, '(max-width: 700px) 100vw, 440px');
@@ -326,8 +329,9 @@
     var badgeEl = el('div', { class: 'date-badge', 'aria-hidden': 'true' }, [
       el('span', { class: 'date-badge-day', text: badge.day }), el('span', { class: 'date-badge-month', text: badge.month })
     ]);
+    var isPoster = !!(ev.image && ev.image.fit === 'contain');
     return el('article', { class: 'upcoming-card', id: 'event-' + ev.id }, [
-      el('div', { class: 'upcoming-media' }, [media, badgeEl]), el('div', { class: 'event-body' }, lines)
+      el('div', { class: 'upcoming-media' }, [media, isPoster ? null : badgeEl]), el('div', { class: 'event-body' }, lines)
     ]);
   }
 
