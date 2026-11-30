@@ -33,13 +33,18 @@ SHIPPED = ROOT / "events.json"
 
 @unittest.skipUnless(NODE, "node is required for the events tests")
 class EventsTests(unittest.TestCase):
-    def test_shipped_events_have_no_upcoming_and_five_past(self):
-        for now in ("2026-11-26T12:00:00+11:00", "2030-01-01T00:00:00+11:00"):
-            out = run_node(SHIPPED, now, "E.splitEvents(data, now)")
-            self.assertEqual(out["upcoming"], [])
-            self.assertEqual([e["title"] for e in out["past"]], [
-                "Voice of Vineeth Sreenivasan Live", "Talent Show 2K26", "Athletics Day 2026",
-                "Onam 2K26", "Onanilavu 2K26"])
+    def test_shipped_events_split_before_and_after_jingle_and_mingle(self):
+        jingle = "Jingle & Mingle with ANTARA LIVE: SHEMA AGM, Christmas & New Year Celebrations 2026"
+        earlier = ["Voice of Vineeth Sreenivasan Live", "Talent Show 2K26", "Athletics Day 2026",
+                   "Onam 2K26", "Onanilavu 2K26"]
+        before = run_node(SHIPPED, "2026-11-30T12:00:00+11:00", "E.splitEvents(data, now)")
+        self.assertEqual([e["title"] for e in before["upcoming"]], [jingle])
+        self.assertEqual([e["title"] for e in before["past"]], earlier)
+        # the moment it ends (10:30 pm, 12 Dec 2026) it moves to Past on its own
+        for now in ("2026-12-12T22:30:00+11:00", "2030-01-01T00:00:00+11:00"):
+            after = run_node(SHIPPED, now, "E.splitEvents(data, now)")
+            self.assertEqual(after["upcoming"], [])
+            self.assertEqual(sorted(e["title"] for e in after["past"]), sorted(earlier + [jingle]))
 
     def test_shipped_events_schema(self):
         data = json.loads(SHIPPED.read_text(encoding="utf-8"))
