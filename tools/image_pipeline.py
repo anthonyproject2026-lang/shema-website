@@ -25,9 +25,6 @@ JOBS = [
     ("event-lamp", "images/event-lamp.jpg", 4 / 3, 0.5, ("avif", "webp", "jpg")),
     ("event-mayor-wide", "images/event-mayor.jpg", None, 0.5, ("avif", "webp", "jpg")),
     ("event-lamp-wide", "images/event-lamp.jpg", None, 0.5, ("avif", "webp", "jpg")),
-    ("committee-antony", "images/committee-antony.jpg", 4 / 5, 0.22, ("avif", "webp", "jpg")),
-    ("committee-anu", "images/committee-anu.png", 4 / 5, 0.25, ("avif", "webp", "jpg")),
-    ("committee-arun", "images/committee-arun.png", 4 / 5, 0.25, ("avif", "webp", "jpg")),
     ("kerala-intro-poster", "images/0601-cover.jpg", 16 / 9, 0.5, ("avif", "webp", "jpg")),
     # Blender render (tools/blender/build_lamp.py), flattened onto ink-900
     ("lamp-lit", "tools/blender/out/lamp-lit.png", None, 0.5, ("avif", "webp", "jpg")),

@@ -269,9 +269,23 @@ main:focus { outline: none; }
 .event-highlight-text { margin-top: 6px; color: var(--cream-100); font-size: 1rem; }
 .event-highlight--photo { display: grid; grid-template-columns: 200px 1fr; gap: var(--s2); align-items: center; }
 .event-highlight-media img { display: block; width: 100%; height: auto; border-radius: 8px; }
-.event-highlight-credit { margin-top: 10px; font-size: var(--fs-credit); }
-.event-highlight-credit a { color: var(--gold-200); }
-@media (max-width: 700px) { .event-highlight--photo { grid-template-columns: 1fr; } }
+.event-highlight-credit { font-size: var(--fs-credit); }
+.event-highlight-credit a { display: inline-block; padding: 14px 0; color: var(--gold-200); } /* 44px tap target */
+@media (max-width: 700px) {
+  /* phone: small photo beside the act's name, description underneath, so the panel stays short */
+  .event-highlight--photo { grid-template-columns: 96px 1fr; column-gap: 14px; row-gap: 0; align-items: end; }
+  .event-highlight--photo .event-highlight-body { display: contents; }
+  .event-highlight--photo .event-highlight-media { grid-column: 1; grid-row: 1 / span 2; align-self: center; }
+  .event-highlight--photo .event-highlight-label { grid-column: 2; grid-row: 1; }
+  .event-highlight--photo .event-highlight-name { grid-column: 2; grid-row: 2; align-self: start; font-size: 1.375rem; }
+  .event-highlight--photo .event-highlight-text { grid-column: 1 / -1; margin-top: 12px; }
+  .event-highlight--photo .event-highlight-credit { grid-column: 1 / -1; margin-top: 0; }
+  /* phone: Book tickets full width first, the two calendar buttons side by side */
+  .upcoming-card .event-actions { display: grid; grid-template-columns: 1fr 1fr; }
+  .upcoming-card .event-actions .btn { width: 100%; justify-content: center; text-align: center; padding-inline: 8px; }
+  .upcoming-card .event-actions .btn--primary-action, .upcoming-card .event-actions a.btn--outline:last-child:nth-child(even) { grid-column: 1 / -1; }
+  .upcoming-card .event-actions .btn--primary-action { min-height: 52px; font-size: 1.0625rem; }
+}
 @media (max-width: 700px) {
   .upcoming-card { grid-template-columns: 1fr; }
   .upcoming-media .event-media img { aspect-ratio: 16 / 9; }
@@ -306,8 +320,8 @@ main:focus { outline: none; }
 .committee .section-intro, .committee .ml { margin-inline: auto; }
 .committee-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--gap); margin-top: var(--s4); }
 .committee-card { width: 220px; }
-.committee-photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius); box-shadow: var(--shadow); background: var(--cream-200); }
-.committee-card h3 { font-size: 1.125rem; margin-top: 12px; }
+.committee-card { padding: 20px var(--s2); background: var(--cream-100); border-radius: var(--radius); box-shadow: var(--shadow); }
+.committee-card h3 { font-size: 1.125rem; }
 .committee-card p { font-size: var(--fs-small); font-weight: 600; color: var(--gold-700); margin-inline: auto; }
 .committee-contact { margin: var(--s4) auto 0; }
 @media (max-width: 600px) {
