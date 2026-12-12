@@ -123,8 +123,17 @@ class RedesignTests(unittest.TestCase):
         self.assertNotIn("TODO", visible)
         self.assertIn('<template id="tpl-why-join">', html)
         self.assertIn('<template id="tpl-sponsors">', html)
-        for name in ("Jacob", "Shinto", "Vice President"):
-            self.assertNotIn(name, html)
+        # Executive Committee 2026, from SHEMA's own poster (Dec 2026): names and roles only, no photos.
+        committee = html[html.index('id="committee"'):html.index('id="tpl-why-join"')]
+        expected = [("Antony Jones", "President"), ("Anu Joby", "Secretary"), ("Arun Thampi", "Treasurer"),
+                    ("Shinto Varghese", "Vice President"), ("Jacob Thomas", "Vice President"),
+                    ("Helen Jacob", "Joint Secretary"), ("Suregha Surendran", "Joint Secretary"),
+                    ("Jinson V George", "Joint Treasurer"), ("Reena Mathew", "Joint Treasurer")]
+        for name, role in expected:
+            self.assertIn(f"<h3>{name}</h3>\n            <p>{role}</p>", committee)
+        self.assertEqual(committee.count('class="committee-card'), len(expected))
+        self.assertNotIn("<img", committee)
+        self.assertNotIn("<picture", committee)
 
     def test_old_home_hashes_are_forwarded(self):
         script = (ROOT / "script.js").read_text(encoding="utf-8")
