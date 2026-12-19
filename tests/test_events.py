@@ -35,7 +35,7 @@ SHIPPED = ROOT / "events.json"
 class EventsTests(unittest.TestCase):
     def test_shipped_events_split_before_and_after_jingle_and_mingle(self):
         jingle = "Jingle & Mingle with ANTARA LIVE: SHEMA AGM, Christmas & New Year Celebrations 2026"
-        earlier = ["Voice of Vineeth Sreenivasan Live", "Talent Show 2K26", "Athletics Day 2026",
+        earlier = ["Voice of Vineeth Sreenivasan Live", "Talent Show 2K26", "Kalikkalam 2026",
                    "Onam 2K26", "Onanilavu 2K26"]
         before = run_node(SHIPPED, "2026-11-30T12:00:00+11:00", "E.splitEvents(data, now)")
         self.assertEqual([e["title"] for e in before["upcoming"]], [jingle])
